@@ -1,0 +1,5 @@
+[
+  {"id":"p1","nama":"Beras Premium 5 kg","harga":72000,"satuan":"karung","kategori":"Beras","stok":true,"deskripsi":"Beras pulen, kemasan 5 kg.","foto":"foto/beras.jpg"},
+  {"id":"p2","nama":"Minyak Goreng 2 L","harga":36000,"satuan":"pouch","kategori":"Minyak","stok":true,"deskripsi":"Minyak goreng kemasan 2 liter.","foto":"foto/minyak.jpg"},
+  {"id":"p3","nama":"Gula Pasir 1 kg","harga":17000,"satuan":"kg","kategori":"Gula","stok":false,"deskripsi":"Gula pasir putih bersih.","foto":"foto/gula.jpg"}
+]

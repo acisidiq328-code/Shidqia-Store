@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Shidqia Store – Sembako Mitra Kopdes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f6f8f4;--card:#fff;--ink:#17251c;--mute:#5d6b61;--g:#14532d;--g2:#2f9e44;--tag:#ffd43b;--line:#dfe6dc;--red:#c92a2a}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1a13;--card:#18271d;--ink:#eef4ec;--mute:#9db0a2;--line:#294232;--g:#6fd08a;--g2:#40c057}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-top:env(safe-area-inset-top,0)}
+header{background:#14532d;color:#fff;padding:20px 16px 16px}
+header h1{margin:0;font:800 26px/1.1 Georgia,"Times New Roman",serif;letter-spacing:-.3px}
+header p{margin:4px 0 0;opacity:.85;font-size:14px}
+.wrap{max-width:900px;margin:0 auto}
+.bar{display:flex;gap:8px;padding:12px 16px;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 16px 2px}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 13px;font:inherit;font-size:14px}
+.chip.on{background:var(--g2);border-color:var(--g2);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:14px 16px 90px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+.p{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:1;background:#e7efe3;display:grid;place-items:center;font-size:44px;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.hab{position:absolute;left:8px;top:8px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px}
+.pb{padding:10px 11px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.pb h3{margin:0;font-size:15px;line-height:1.25}
+.pb small{color:var(--mute)}
+.price{display:inline-block;align-self:flex-start;background:var(--tag);color:#3b2f00;font-weight:800;padding:2px 9px;border-radius:5px 12px 12px 5px;font-size:15px}
+.btn{border:0;border-radius:10px;padding:11px 14px;font:inherit;font-weight:700;background:var(--g2);color:#fff;cursor:pointer;text-align:center;text-decoration:none;display:inline-block}
+.btn.wa{background:#1fa855;margin-top:auto}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.del{background:var(--red)}
+.btn[disabled]{opacity:.5}
+.row{display:flex;gap:6px}.row .btn{flex:1;padding:8px;font-size:14px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px 10px}
+.fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0));background:var(--g);color:#fff;border:0;border-radius:99px;padding:12px 18px;font:inherit;font-weight:700;box-shadow:0 4px 14px #0004}
+.dark .fab{color:#0f1a13}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:20}
+.modal.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0))}
+.sheet h2{margin:0 0 10px;font-size:20px}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+.warn{background:#fff3bf;color:#5c4400;border-radius:10px;padding:10px 12px;font-size:13px;margin:8px 0}
+.prev{width:110px;height:110px;border-radius:12px;object-fit:cover;background:#e7efe3;display:block;margin:6px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.msg{font-size:14px;margin:8px 0;min-height:20px}.msg.err{color:var(--red)}.msg.ok{color:var(--g2)}
+.mbar{background:var(--tag);color:#3b2f00;padding:8px 16px;display:none;justify-content:space-between;align-items:center;font-size:14px;font-weight:600}
+.mbar button{background:#3b2f00;color:#fff;border:0;border-radius:8px;padding:6px 12px;font:inherit}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:0 16px 80px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Shidqia Store</h1><p>Sembako mitra Kopdes · pesan mudah lewat WhatsApp</p></div></header>
+<div class="mbar" id="mbar"><span>Mode kelola aktif</span><button id="lock">Kunci</button></div>
+<div class="wrap">
+  <div class="bar"><input id="q" type="search" placeholder="Cari produk…" aria-label="Cari produk"></div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+  <footer>Pesanan diproses lewat WhatsApp Shidqia Store.<br><a href="#" id="openMgr">Kelola</a></footer>
+</div>
+<button class="fab" id="add" style="display:none">+ Tambah produk</button>
+
+<!-- PIN -->
+<div class="modal" id="mPin"><div class="sheet">
+  <h2>Masuk mode kelola</h2>
+  <label for="pin">PIN pengelola</label>
+  <input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN">
+  <div class="msg err" id="pinMsg"></div>
+  <div class="row"><button class="btn sec" data-close>Batal</button><button class="btn" id="pinOk">Masuk</button></div>
+</div></div>
+
+<!-- Pengaturan GitHub -->
+<div class="modal" id="mCfg"><div class="sheet">
+  <h2>Sambungkan ke GitHub</h2>
+  <div class="warn">⚠️ Jangan bagikan token ke siapa pun dan jangan menulisnya di kode. Token hanya disimpan di tab ini dan hilang saat tab ditutup atau dikunci.</div>
+  <div class="two"><div><label>Username GitHub</label><input id="cOwner" autocapitalize="off"></div><div><label>Nama repository</label><input id="cRepo" autocapitalize="off"></div></div>
+  <div class="two"><div><label>File JSON</label><input id="cPath" value="produk.json"></div><div><label>Branch</label><input id="cBranch" value="main"></div></div>
+  <label>Folder foto</label><input id="cDir" value="foto">
+  <label>Personal Access Token</label><input id="cTok" type="password" autocomplete="off" placeholder="github_pat_…">
+  <div class="msg" id="cfgMsg"></div>
+  <div class="row"><button class="btn sec" data-close>Tutup</button><button class="btn" id="cfgOk">Simpan &amp; tes</button></div>
+</div></div>
+
+<!-- Form produk -->
+<div class="modal" id="mForm"><div class="sheet">
+  <h2 id="fTitle">Tambah produk</h2>
+  <label>Nama produk</label><input id="fNama" maxlength="80">
+  <div class="two"><div><label>Harga (Rp)</label><input id="fHarga" type="number" inputmode="numeric" min="0"></div><div><label>Satuan</label><input id="fSatuan" placeholder="kg, pcs, liter"></div></div>
+  <div class="two"><div><label>Kategori</label><input id="fKat" list="kats" placeholder="Beras, Minyak…"><datalist id="kats"></datalist></div><div><label>Stok</label><select id="fStok"><option value="1">Tersedia</option><option value="0">Habis</option></select></div></div>
+  <label>Deskripsi (opsional)</label><textarea id="fDesk" rows="2" maxlength="200"></textarea>
+  <label>Foto produk</label>
+  <img class="prev" id="fPrev" alt="Pratinjau foto">
+  <input id="fFile" type="file" accept="image/*">
+  <label>atau path foto yang sudah ada di repository</label><input id="fFoto" placeholder="foto/beras.jpg">
+  <div class="msg" id="fMsg"></div>
+  <div class="row"><button class="btn sec" data-close>Batal</button><button class="btn" id="fSave">Simpan ke GitHub</button></div>
+</div></div>
+
+<script>
+const PIN="216216", WA="6285850232812";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rp=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
+let items=[], cat="Semua", manage=false, editId=null, pendingBlob=null;
+const cfg={owner:"",repo:"",path:"produk.json",branch:"main",dir:"foto"};
+try{Object.assign(cfg,JSON.parse(localStorage.getItem("shidqia_cfg")||"{}"))}catch(e){}
+let token="";try{token=sessionStorage.getItem("shidqia_tok")||""}catch(e){}
+try{manage=sessionStorage.getItem("shidqia_m")==="1"}catch(e){}
+
+/* ---------- Katalog ---------- */
+async function load(){
+  try{const r=await fetch(cfg.path+"?t="+Date.now());if(!r.ok)throw 0;items=await r.json()}
+  catch(e){try{const r=await fetch("produk.json?t="+Date.now());items=await r.json()}catch(_){items=[]}}
+  render();
+}
+function render(){
+  const cats=["Semua",...new Set(items.map(i=>i.kategori).filter(Boolean))];
+  if(!cats.includes(cat))cat="Semua";
+  $("chips").innerHTML=cats.map(c=>`<button class="chip${c===cat?" on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  $("kats").innerHTML=cats.slice(1).map(c=>`<option value="${esc(c)}">`).join("");
+  const q=$("q").value.trim().toLowerCase();
+  const list=items.filter(i=>(cat==="Semua"||i.kategori===cat)&&(!q||(i.nama+" "+(i.deskripsi||"")).toLowerCase().includes(q)));
+  $("grid").innerHTML=list.length?list.map(i=>{
+    const msg=encodeURIComponent(`Halo Shidqia Store, saya mau pesan:\n${i.nama} (${rp(i.harga)}/${i.satuan||"pcs"})\nJumlah: `);
+    return `<article class="p"><div class="ph">${i.foto?`<img src="${esc(i.foto)}" alt="${esc(i.nama)}" loading="lazy" onerror="this.replaceWith(document.createTextNode('🛒'))">`:"🛒"}${i.stok===false?'<span class="hab">Habis</span>':""}</div>
+    <div class="pb"><h3>${esc(i.nama)}</h3><span class="price">${rp(i.harga)}</span><small>per ${esc(i.satuan||"pcs")}${i.deskripsi?" · "+esc(i.deskripsi):""}</small>
+    ${manage?`<div class="row"><button class="btn sec" data-e="${esc(i.id)}">Edit</button><button class="btn del" data-d="${esc(i.id)}">Hapus</button></div>`
+    :(i.stok===false?'<button class="btn wa" disabled>Stok habis</button>':`<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${msg}">Pesan via WhatsApp</a>`)}
+    </div></article>`}).join(""):'<div class="empty">Produk tidak ditemukan.</div>';
+  $("add").style.display=manage?"block":"none";
+  $("mbar").style.display=manage?"flex":"none";
+}
+$("q").oninput=render;
+$("chips").onclick=e=>{const c=e.target.dataset.c;if(c){cat=c;render()}};
+$("grid").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.e)openForm(b.dataset.e); if(b.dataset.d)delItem(b.dataset.d)};
+
+/* ---------- Modal & PIN ---------- */
+const show=id=>$(id).classList.add("on"), hide=id=>$(id).classList.remove("on");
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest(".modal").classList.remove("on"));
+$("openMgr").onclick=e=>{e.preventDefault();manage?(needCfg()?show("mCfg"):0):($("pin").value="",$("pinMsg").textContent="",show("mPin"))};
+$("pinOk").onclick=()=>{
+  if($("pin").value!==PIN){$("pinMsg").textContent="PIN salah.";return}
+  manage=true;try{sessionStorage.setItem("shidqia_m","1")}catch(e){}
+  hide("mPin");render();if(needCfg())openCfg();
+};
+$("lock").onclick=()=>{manage=false;token="";try{sessionStorage.removeItem("shidqia_m");sessionStorage.removeItem("shidqia_tok")}catch(e){}render()};
+const needCfg=()=>!(cfg.owner&&cfg.repo&&token);
+function openCfg(){$("cOwner").value=cfg.owner;$("cRepo").value=cfg.repo;$("cPath").value=cfg.path;$("cBranch").value=cfg.branch;$("cDir").value=cfg.dir;$("cTok").value=token;$("cfgMsg").textContent="";show("mCfg")}
+
+/* ---------- GitHub API ---------- */
+const api=p=>`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${p.split("/").map(encodeURIComponent).join("/")}`;
+const hdr=()=>({Authorization:"Bearer "+token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"});
+const b64e=s=>{const u=new TextEncoder().encode(s);let b="";u.forEach(c=>b+=String.fromCharCode(c));return btoa(b)};
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")),c=>c.charCodeAt(0)));
+async function gh(url,opt){
+  const r=await fetch(url,{...opt,headers:{...hdr(),...(opt&&opt.headers)}});
+  if(r.status===401)throw new Error("Token ditolak. Periksa token Anda.");
+  if(r.status===403)throw new Error("Akses ditolak. Pastikan token punya izin Contents: Read and write.");
+  return r;
+}
+async function readRemote(){
+  const r=await gh(api(cfg.path)+"?ref="+encodeURIComponent(cfg.branch)+"&t="+Date.now());
+  if(r.status===404)return{list:[],sha:undefined};
+  if(!r.ok)throw new Error("Gagal membaca file ("+r.status+").");
+  const j=await r.json();return{list:JSON.parse(b64d(j.content)),sha:j.sha};
+}
+async function writeRemote(list,sha,msg){
+  const body={message:msg,content:b64e(JSON.stringify(list,null,2)),branch:cfg.branch};if(sha)body.sha=sha;
+  const r=await gh(api(cfg.path),{method:"PUT",body:JSON.stringify(body)});
+  if(!r.ok){const t=await r.json().catch(()=>({}));throw new Error(t.message||"Gagal menyimpan ("+r.status+").")}
+}
+async function mutate(fn,msg){ // baca terbaru → ubah → simpan
+  const{list,sha}=await readRemote();const out=fn(list);
+  await writeRemote(out,sha,msg);items=out;render();
+}
+$("cfgOk").onclick=async()=>{
+  Object.assign(cfg,{owner:$("cOwner").value.trim(),repo:$("cRepo").value.trim(),path:$("cPath").value.trim()||"produk.json",branch:$("cBranch").value.trim()||"main",dir:$("cDir").value.trim().replace(/\/$/,"")||"foto"});
+  token=$("cTok").value.trim();const m=$("cfgMsg");m.className="msg";m.textContent="Mengetes koneksi…";
+  try{
+    const r=await gh(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}`);
+    if(!r.ok)throw new Error("Repository tidak ditemukan. Cek username & nama repo.");
+    await readRemote();
+    localStorage.setItem("shidqia_cfg",JSON.stringify(cfg));try{sessionStorage.setItem("shidqia_tok",token)}catch(e){}
+    m.className="msg ok";m.textContent="Tersambung ✓";setTimeout(()=>hide("mCfg"),600);
+  }catch(e){m.className="msg err";m.textContent=e.message;token=""}
+};
+
+/* ---------- Form produk ---------- */
+const setPrev=()=>{const v=pendingBlob?URL.createObjectURL(pendingBlob):$("fFoto").value.trim();$("fPrev").src=v||"data:image/gif;base64,R0lGODlhAQABAAAAACw="};
+$("fFoto").oninput=()=>{pendingBlob=null;setPrev()};
+$("fFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;pendingBlob=await shrink(f);setPrev()};
+function shrink(file,max=800){return new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(file);
+  im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");
+    c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+    c.toBlob(b=>b?res(b):rej(new Error("Gagal memproses foto.")),"image/jpeg",.82)};
+  im.onerror=()=>rej(new Error("File bukan gambar."));im.src=u})}
+const blobB64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(",")[1]);f.readAsDataURL(b)});
+function openForm(id){
+  if(needCfg()){openCfg();return}
+  editId=id||null;pendingBlob=null;$("fFile").value="";$("fMsg").textContent="";
+  const i=items.find(x=>x.id===id)||{};
+  $("fTitle").textContent=id?"Edit produk":"Tambah produk";
+  $("fNama").value=i.nama||"";$("fHarga").value=i.harga??"";$("fSatuan").value=i.satuan||"";$("fKat").value=i.kategori||"";
+  $("fStok").value=i.stok===false?"0":"1";$("fDesk").value=i.deskripsi||"";$("fFoto").value=i.foto||"";setPrev();show("mForm");
+}
+$("add").onclick=()=>openForm();
+$("fSave").onclick=async()=>{
+  const m=$("fMsg"),btn=$("fSave");m.className="msg";
+  const nama=$("fNama").value.trim(),harga=Number($("fHarga").value);
+  if(!nama||!(harga>=0)||$("fHarga").value===""){m.className="msg err";m.textContent="Isi nama dan harga produk.";return}
+  btn.disabled=true;
+  try{
+    let foto=$("fFoto").value.trim();
+    if(pendingBlob){m.textContent="Mengunggah foto…";
+      const name=nama.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,30)+"-"+Date.now().toString(36)+".jpg";
+      const p=cfg.dir+"/"+name;
+      const r=await gh(api(p),{method:"PUT",body:JSON.stringify({message:"Tambah foto "+name,content:await blobB64(pendingBlob),branch:cfg.branch})});
+      if(!r.ok){const t=await r.json().catch(()=>({}));throw new Error(t.message||"Gagal mengunggah foto.")}
+      foto=p;
+    }
+    m.textContent="Menyimpan katalog…";
+    const rec={id:editId||"p"+Date.now().toString(36),nama,harga,satuan:$("fSatuan").value.trim()||"pcs",kategori:$("fKat").value.trim()||"Lainnya",stok:$("fStok").value==="1",deskripsi:$("fDesk").value.trim(),foto};
+    await mutate(l=>{const k=l.findIndex(x=>x.id===rec.id);k>=0?l[k]=rec:l.push(rec);return l},(editId?"Edit ":"Tambah ")+nama);
+    m.className="msg ok";m.textContent="Tersimpan ✓ (situs diperbarui dalam ±1 menit)";setTimeout(()=>hide("mForm"),900);
+  }catch(e){m.className="msg err";m.textContent=e.message}
+  btn.disabled=false;
+};
+async function delItem(id){
+  const i=items.find(x=>x.id===id);if(!i||!confirm(`Hapus "${i.nama}" dari katalog?`))return;
+  if(needCfg()){openCfg();return}
+  try{await mutate(l=>l.filter(x=>x.id!==id),"Hapus "+i.nama)}catch(e){alert(e.message)}
+}
+load();
+</script>
+</body>
+</html>
