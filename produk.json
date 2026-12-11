@@ -10,16 +10,6 @@
     "foto": "foto/beras-merah-premium-mxizc3zz.jpg"
   },
   {
-    "id": "p2",
-    "nama": "Minyak Goreng 2 L",
-    "harga": 36000,
-    "satuan": "pouch",
-    "kategori": "Minyak",
-    "stok": true,
-    "deskripsi": "Minyak goreng kemasan 2 liter.",
-    "foto": "foto/minyak.jpg"
-  },
-  {
     "id": "pmxiz92x5",
     "nama": "Gula Aren Original Jampang",
     "harga": 50000,
