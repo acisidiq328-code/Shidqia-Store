@@ -1,13 +1,13 @@
 [
   {
     "id": "p1",
-    "nama": "Beras Premium 5 kg",
-    "harga": 72000,
-    "satuan": "karung",
+    "nama": "Beras Merah Premium",
+    "harga": 30000,
+    "satuan": "kg",
     "kategori": "Beras",
     "stok": true,
-    "deskripsi": "Beras pulen, kemasan 5 kg.",
-    "foto": "foto/beras.jpg"
+    "deskripsi": "Beras pulen.",
+    "foto": "foto/beras-merah-premium-mxizc3zz.jpg"
   },
   {
     "id": "p2",
