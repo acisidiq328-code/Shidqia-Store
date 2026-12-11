@@ -28,5 +28,15 @@
     "stok": true,
     "deskripsi": "Gula Aren Produksi Rumahan Jampang Original",
     "foto": "foto/gula-pasir-aren-jampang-mxiz54an.jpg"
+  },
+  {
+    "id": "pmxiz92x5",
+    "nama": "Gula Aren Original Jampang",
+    "harga": 50000,
+    "satuan": "kg",
+    "kategori": "Gula",
+    "stok": true,
+    "deskripsi": "Asli aren tanpa campuran",
+    "foto": "foto/gula-aren-original-jampang-mxiz90d2.jpg"
   }
 ]
